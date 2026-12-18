@@ -23,15 +23,8 @@ export default function AuthLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">
-
-        {children}
-
-      </body>
-    </html>
-  );
+        <main className="min-h-screen">
+            {children}
+        </main>
+    );
 }

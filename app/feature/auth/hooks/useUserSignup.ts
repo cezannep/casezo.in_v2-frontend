@@ -1,36 +1,42 @@
-'use client'
-import { useRouter } from "next/navigation";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { UserSignupFormData, userSignupSchema } from "../schemas/auth.userSignUpSchema";
-import axios from "axios";
-import { api } from "@/app/lib/axios";
+'use client';
 
-
+import { useRouter } from 'next/navigation';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { toast } from 'sonner';
+import { api } from '@/app/lib/axios';
+import type {
+  UserRegisterRequest,
+  UserRegisterResponse,
+} from '@/app/types/api.types';
+import {
+  UserSignupFormData,
+  userSignupSchema,
+} from '../schemas/auth.userSignUpSchema';
+import { handleAuthError } from '../utils/handleAuthError';
 
 export const useUserSignup = () => {
-  const navigate = useRouter();
+  const router = useRouter();
   const form = useForm<UserSignupFormData>({
     resolver: zodResolver(userSignupSchema),
-    mode: "all",
+    mode: 'all',
   });
 
   const onSubmit = async (data: UserSignupFormData) => {
+    const payload: UserRegisterRequest = data;
+
     try {
-      const result = await api.post(
-        `/user/register`,
-        data
+      const result = await api.post<UserRegisterResponse>(
+        '/user/register',
+        payload,
       );
-      console.log(result);
 
       if (result.status === 201) {
-        console.log("User registered successfully");
-        navigate.push('/user-login');
-      } else {
-        console.log("Unexpected response:", result.data);
+        toast.success(result.data.message || 'Sign up successful');
+        router.push('/user-login');
       }
     } catch (error) {
-      console.log(error)
+      handleAuthError(error, 'Something went wrong during signup.');
     }
   };
 

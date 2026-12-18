@@ -10,7 +10,7 @@ export default function AdminLogin() {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = form;
 
   return (
@@ -55,8 +55,8 @@ export default function AdminLogin() {
               {...register("password")}
             />
 
-            <Button className="mt-3" type="submit">
-              LOGIN
+            <Button className="mt-3" type="submit" disabled={isSubmitting}>
+              {isSubmitting ? "LOGGING IN..." : "LOGIN"}
             </Button>
           </form>
         </div>

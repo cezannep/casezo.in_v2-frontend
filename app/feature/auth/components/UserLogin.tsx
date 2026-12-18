@@ -10,7 +10,7 @@ export default function UserLogin() {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = form;
 
   return (
@@ -68,10 +68,16 @@ export default function UserLogin() {
               {...register("password")}
             />
 
-            <Button className="mt-3" type="submit">
-              LOGIN
+            <Button className="mt-3" type="submit" disabled={isSubmitting}>
+              {isSubmitting ? "LOGGING IN..." : "LOGIN"}
             </Button>
           </form>
+
+          <Link href="/forgot-password">
+            <p className="text-center mt-5 font-bold text-gray-400 hover:text-gray-50 cursor-pointer">
+              forgot password
+            </p>
+          </Link>
 
           {/* Divider */}
           <div className="flex items-center gap-4 my-8">
@@ -83,7 +89,7 @@ export default function UserLogin() {
           {/* Google */}
           <Button
             className="bg-[#ededed] transition py-4 rounded-xl flex items-center justify-center gap-3"
-            type="submit"
+            type="button"
           >
             <FcGoogle size={20} />
             <span className="font-medium text-black">Google</span>

@@ -10,7 +10,7 @@ export default function UserSignup() {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = form;
 
   return (
@@ -72,8 +72,8 @@ export default function UserSignup() {
               type="tel"
               placeholder="Phone Number"
               className="outline-none focus:border-[#A78344]"
-              error={errors.phoneNumber?.message}
-              {...register("phoneNumber")}
+              error={errors.phone?.message}
+              {...register("phone")}
             />
 
             <Input
@@ -92,8 +92,8 @@ export default function UserSignup() {
               {...register("confirmPassword")}
             />
 
-            <Button className="mt-3" type="submit">
-              CREATE ACCOUNT
+            <Button className="mt-3" type="submit" disabled={isSubmitting}>
+              {isSubmitting ? "CREATING ACCOUNT..." : "CREATE ACCOUNT"}
             </Button>
           </form>
 
@@ -107,7 +107,7 @@ export default function UserSignup() {
           {/* Google */}
           <Button
             className="bg-[#ededed] transition py-4 rounded-xl flex items-center justify-center gap-3"
-            type="submit"
+            type="button"
           >
             <FcGoogle size={20} />
             <span className="font-medium text-black">Google</span>

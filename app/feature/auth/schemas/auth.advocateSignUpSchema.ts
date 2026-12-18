@@ -17,7 +17,7 @@ export const advocateSignupSchema = z
 
     email: z.email("Please enter a valid email address"),
 
-    phoneNumber: z
+    phone: z
       .string()
       .regex(/^[0-9]{10}$/, "Phone number must contain exactly 10 digits"),
 

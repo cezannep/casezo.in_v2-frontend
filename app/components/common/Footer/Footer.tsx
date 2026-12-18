@@ -15,7 +15,7 @@ export default function Footer() {
   }
 
   function handleEmailSubcription():void{
-    console.log(`email sent to ${email}`)
+    alert(`email sent to ${email}`)
   }
   
   const features = [

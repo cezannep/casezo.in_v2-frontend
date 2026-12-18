@@ -1,18 +1,43 @@
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+'use client';
+
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useRouter } from 'next/navigation';
+import { useForm } from 'react-hook-form';
+import { toast } from 'sonner';
+import { api } from '@/app/lib/axios';
+import type {
+  AdminLoginRequest,
+  AdminLoginResponse,
+} from '@/app/types/api.types';
 import {
   AdminLoginFormData,
   adminLoginSchema,
-} from "../schemas/auth.adminLoginSchema";
+} from '../schemas/auth.adminLoginSchema';
+import { handleAuthError } from '../utils/handleAuthError';
 
 export const useAdminLogin = () => {
-  const form = useForm({
+  const router = useRouter();
+
+  const form = useForm<AdminLoginFormData>({
     resolver: zodResolver(adminLoginSchema),
-    mode: "all",
+    mode: 'all',
   });
 
-  const onSubmit = (data: AdminLoginFormData) => {
-    console.log({ data });
+  const onSubmit = async (data: AdminLoginFormData) => {
+    const payload: AdminLoginRequest = data;
+
+    try {
+      const result = await api.post<AdminLoginResponse>(
+        '/admin/login',
+        payload,
+      );
+      if (result.status === 200) {
+        toast.success(result.data.message);
+        router.push('/admin/dashboard');
+      }
+    } catch (error) {
+      handleAuthError(error, 'Something went wrong during login.');
+    }
   };
 
   return { form, onSubmit };

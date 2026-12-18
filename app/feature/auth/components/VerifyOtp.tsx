@@ -5,12 +5,12 @@ import Input from "@/app/components/ui/Input";
 import Button from "@/app/components/ui/Button";
 
 export default function VerifyOtp() {
-  const { form, onSubmit } = useVerifyOtp();
-  
+  const { form, onSubmit, resendOtp, isResending, email } = useVerifyOtp();
+
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = form;
 
   const otpFields = ["otp1", "otp2", "otp3", "otp4"] as const;
@@ -43,7 +43,7 @@ export default function VerifyOtp() {
             We sent a verification code to
           </p>
 
-          <p className="text-gray-300 mb-10">xxxx@gmail.com</p>
+          <p className="text-gray-300 mb-10">{email || "xxxx@gmail.com"}</p>
 
           {/* OTP Inputs */}
           <form onSubmit={handleSubmit(onSubmit)}>
@@ -90,18 +90,24 @@ export default function VerifyOtp() {
               hover:text-black
               transition"
             type="submit"
+            disabled={isSubmitting}
           >
-            Submit
+            {isSubmitting ? "Verifying..." : "Submit"}
           </Button>
-          
+
           </form>
 
           {/* Resend OTP */}
           <p className="text-gray-400 text-sm mt-10">
             {"Didn't get the code?"}{" "}
-            <Link href={"/resend-otp"}>
-              <span className="text-white">{" click here to resend OTP"}</span>
-            </Link>
+            <button
+              type="button"
+              onClick={resendOtp}
+              disabled={isResending}
+              className="text-white cursor-pointer hover:underline disabled:opacity-60"
+            >
+              {isResending ? "Resending..." : "click here to resend OTP"}
+            </button>
           </p>
         </div>
       </div>

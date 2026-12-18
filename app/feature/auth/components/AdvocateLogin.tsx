@@ -1,15 +1,15 @@
 "use client";
 import Link from "next/link";
-import { useAdminLogin } from "@/app/feature/auth/hooks/useAdminLogin";
+import { useAdvocateLogin } from "@/app/feature/auth/hooks/useAdvocateLogin";
 import Input from "@/app/components/ui/Input";
 import Button from "@/app/components/ui/Button";
 
 export default function AdvocateLogin() {
-  const { form, onSubmit } = useAdminLogin();
+  const { form, onSubmit } = useAdvocateLogin();
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = form;
 
   return (
@@ -67,13 +67,13 @@ export default function AdvocateLogin() {
               {...register("password")}
             />
 
-            <Button className="mt-3" type="submit">
-              LOGIN
+            <Button className="mt-3" type="submit" disabled={isSubmitting}>
+              {isSubmitting ? "LOGGING IN..." : "LOGIN"}
             </Button>
           </form>
 
-          {/* verify-otp */}
-          <Link href={"/verify-otp"}>
+          {/* forgot-password */}
+          <Link href={"/forgot-password"}>
             <p className="text-center mt-5 font-bold text-gray-400 hover:text-gray-50 cursor-pointer">
               forgot password
             </p>

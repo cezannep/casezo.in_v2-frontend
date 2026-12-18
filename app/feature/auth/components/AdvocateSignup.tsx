@@ -10,7 +10,7 @@ export default function AdvocateSignup() {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = form;
 
   return (
@@ -80,8 +80,8 @@ export default function AdvocateSignup() {
               type="tel"
               placeholder="Phone Number"
               className="outline-none focus:border-[#A78344]"
-              error={errors.phoneNumber?.message}
-              {...register("phoneNumber")}
+              error={errors.phone?.message}
+              {...register("phone")}
             />
 
             <Input
@@ -102,14 +102,14 @@ export default function AdvocateSignup() {
               {...register("confirmPassword")}
             />
 
-            <Button className="mt-3" type="submit">
-              CREATE ACCOUNT
+            <Button className="mt-3" type="submit" disabled={isSubmitting}>
+              {isSubmitting ? "CREATING ACCOUNT..." : "CREATE ACCOUNT"}
             </Button>
           </form>
 
           {/* Login */}
           <p className="text-center mt-10 text-gray-400">
-            Already a User?{" "}
+            Already an Advocate?{" "}
             <Link href="/advocate-login" className="text-white font-semibold">
               Login
             </Link>
