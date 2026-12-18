@@ -15,11 +15,31 @@ export const advocateSignupSchema = z
       .max(50, "Full name cannot exceed 50 characters")
       .regex(/^[a-zA-Z\s]+$/, "Full name can only contain letters and spaces"),
 
-    email: z.email("Please enter a valid email address"),
+    email: z
+      .string()
+      .trim()
+      .min(1, "Email is required")
+      .max(254, "Email cannot exceed 254 characters")
+      .toLowerCase()
+      .pipe(z.email("Please enter a valid email address"))
+      .refine(
+        (email) => email.split("@")[0].length >= 3,
+        {
+          message: "Email must contain at least 3 characters before @",
+        }
+      ),
 
     phone: z
       .string()
-      .regex(/^[0-9]{10}$/, "Phone number must contain exactly 10 digits"),
+      .trim()
+      .regex(
+        /^[6-9]\d{9}$/,
+        "Please enter a valid 10-digit Indian mobile number",
+      )
+      .refine(
+        (phone) => !/^(\d)\1{9}$/.test(phone),
+        "Phone number cannot contain all identical digits",
+      ),
 
     password: z
       .string()
