@@ -1,5 +1,6 @@
 
 import Link from "next/link";
+import BrandLogo from "@/app/components/common/BrandLogo";
 
 export default function UserNavbar() {
 
@@ -7,7 +8,7 @@ export default function UserNavbar() {
 
     <nav className="flex justify-between w-full items-center max-w-7xl mx-auto py-8 gap-20">
       <h1 className="text-4xl font-black">
-        casezo<span className="text-[#B78134]">.in</span>
+        <BrandLogo accentClassName="text-[#B78134]" />
       </h1>
 
       <div className="hidden md:flex items-center gap-10  font-bold">

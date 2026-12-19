@@ -11,10 +11,6 @@ export interface UseLogoutOptions {
   endpoint?: string;
 }
 
-/**
- * Handles logout by calling the backend logout endpoint,
- * showing feedback toasts, and redirecting to the login page.
- */
 export function useLogout({
   redirectTo = '/user-login',
   endpoint = '/user/logout',

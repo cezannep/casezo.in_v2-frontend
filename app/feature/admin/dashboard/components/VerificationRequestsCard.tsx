@@ -10,9 +10,6 @@ export interface VerificationRequestsCardProps {
   onSelectAdvocate: (advocate: Advocate) => void;
 }
 
-/**
- * Table card listing pending advocate verification applications.
- */
 export default function VerificationRequestsCard({
   advocates,
   isLoading,

@@ -7,9 +7,6 @@ export interface TodaysAgendaCardProps {
   agenda: readonly (readonly string[])[];
 }
 
-/**
- * Card summarizing today's scheduled hearings, meetings, and reviews.
- */
 export default function TodaysAgendaCard({ agenda }: TodaysAgendaCardProps) {
   return (
     <section className="overflow-hidden rounded-[9px] border border-[#bcbcbc] bg-white">

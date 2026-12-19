@@ -14,9 +14,6 @@ export interface RecentCasesCardProps {
   cases: readonly (readonly string[])[];
 }
 
-/**
- * Table card displaying filtered recent cases for the advocate.
- */
 export default function RecentCasesCard({ cases }: RecentCasesCardProps) {
   return (
     <section className="min-w-0 rounded-[9px] border border-[#bcbcbc] bg-white px-[32px] pb-3 pt-[20px]">

@@ -36,9 +36,6 @@ export interface CasesTableSectionProps {
   onSelectCase: (legalCase: LegalCase) => void;
 }
 
-/**
- * Searchable, filterable, and paginated cases list panel.
- */
 export default function CasesTableSection({
   search,
   filter,

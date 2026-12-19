@@ -13,7 +13,6 @@ export default function UserLayout({
   children: React.ReactNode;
 }>) {
   return (
-    // <ProtectedRoute redirectTo="/user-login">
       <main className="min-h-screen">{children}</main>
     // </ProtectedRoute>
   );

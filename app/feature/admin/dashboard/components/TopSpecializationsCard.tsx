@@ -4,9 +4,6 @@ export interface TopSpecializationsCardProps {
   specializations: readonly (readonly [string, number])[];
 }
 
-/**
- * Horizontal bar breakdown of top advocate legal specializations.
- */
 export default function TopSpecializationsCard({
   specializations,
 }: TopSpecializationsCardProps) {

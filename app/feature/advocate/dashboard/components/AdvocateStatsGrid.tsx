@@ -58,9 +58,6 @@ const stats = [
   },
 ];
 
-/**
- * KPI overview cards for active cases, pending tasks, hearings, and appointments.
- */
 export default function AdvocateStatsGrid() {
   return (
     <section className="grid grid-cols-1 gap-[25px] sm:grid-cols-2 xl:grid-cols-4">

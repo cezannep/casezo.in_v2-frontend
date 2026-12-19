@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import BrandLogo from "@/app/components/common/BrandLogo";
 
 export default function AdvocateNavbar() {
   const router = useRouter();
@@ -13,7 +14,7 @@ export default function AdvocateNavbar() {
   return (
     <nav className="px-20 py-8 flex justify-between items-center gap-20">
       <h1 className="text-4xl font-black">
-        casezo<span className="text-[#B78134]">.in</span>
+        <BrandLogo accentClassName="text-[#B78134]" />
       </h1>
 
       <div className="hidden md:flex items-center gap-10  font-bold">

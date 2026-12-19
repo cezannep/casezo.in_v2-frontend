@@ -30,9 +30,6 @@ const activities = [
   ],
 ] as const;
 
-/**
- * Activity feed card showing recent admin verification, case, and payment events.
- */
 export default function AdminRecentActivitiesCard() {
   return (
     <section className="flex-1 rounded-lg border border-neutral-200/80 bg-white p-4 shadow-[0_0_4px_#00000008]">

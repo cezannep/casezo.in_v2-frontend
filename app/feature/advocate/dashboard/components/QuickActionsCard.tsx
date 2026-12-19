@@ -3,9 +3,6 @@
 import Link from 'next/link';
 import { BriefcaseBusiness, Upload } from 'lucide-react';
 
-/**
- * Quick action shortcuts for uploading documents and adding tasks.
- */
 export default function QuickActionsCard() {
   return (
     <section className="rounded-[9px] bg-black px-4 py-3 text-white">

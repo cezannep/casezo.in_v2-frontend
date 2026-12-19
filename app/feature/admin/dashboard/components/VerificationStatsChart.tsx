@@ -7,9 +7,6 @@ const values = [
   13.5, 14, 15, 11, 8,
 ];
 
-/**
- * Area line chart showing advocate verification trends over the last 7 days.
- */
 export default function VerificationStatsChart() {
   const pts = values.map((v, i) => `${35 + i * 13.8},${120 - v * 5.2}`);
 

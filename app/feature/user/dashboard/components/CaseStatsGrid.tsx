@@ -58,9 +58,6 @@ export interface CaseStatsGridProps {
   onSelectFilter: (filter: CaseFilter) => void;
 }
 
-/**
- * Summary stat cards allowing quick filtering of user cases by status.
- */
 export default function CaseStatsGrid({
   getCount,
   onSelectFilter,

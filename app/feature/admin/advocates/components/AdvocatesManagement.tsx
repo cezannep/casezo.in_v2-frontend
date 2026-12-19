@@ -1,9 +1,11 @@
 'use client';
 
 import { useState } from 'react';
-import { Bell, Menu, Users, CircleCheck, Clock, UserRoundX, Ban, ArrowRight, Search, RefreshCw, Filter, MoreVertical, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { Users, CircleCheck, Clock, UserRoundX, Ban, ArrowRight, Search, RefreshCw, Filter, MoreVertical, ChevronLeft, ChevronRight } from 'lucide-react';
 import { toast } from 'sonner';
 import AdminSideNavbar from '../../components/AdminSideNavbar';
+import DashboardHeader from '@/app/components/common/DashboardHeader';
+import Modal from '@/app/components/common/Modal';
 import { useAdvocates } from '../hooks/useAdvocates';
 import type { Advocate } from '../types/advocate.types';
 
@@ -38,19 +40,10 @@ export default function AdvocatesManagement() {
     <div className="flex min-h-screen bg-white font-[Arial,sans-serif] text-[#11151c]">
       <AdminSideNavbar isOpen={sidebar} onClose={() => setSidebar(false)} />
       <div className="min-w-0 flex-1">
-        <header className="flex h-22.75 items-center justify-between border-b border-black px-6">
-          <div className="flex items-center gap-6">
-            <button aria-label="Toggle sidebar" className="cursor-pointer" onClick={() => setSidebar(!sidebar)}><Menu size={30} /></button>
-            <div>
-              <h1 className="font-serif text-[30px] font-bold leading-tight">Welcome Back, Client</h1>
-              <p className="mt-1 text-[13px] text-[#777]">Stay on top of your Cases, deadlines and client matters.</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-6 pr-4">
-            <Bell size={27} />
-            <span className="relative grid size-9.5 place-items-center rounded-full bg-black text-[27px] text-white">C<span className="absolute bottom-0 right-0 size-[9px] rounded-full border border-white bg-green-600" /></span>
-          </div>
-        </header>
+        <DashboardHeader
+          onToggleSidebar={() => setSidebar(!sidebar)}
+          className="flex h-22.75 items-center justify-between border-b border-black px-6"
+        />
         <main className="px-6.25 pb-10 pt-4">
           <h2 className="text-[21px] font-semibold">Advocates</h2>
           <p className="mt-1 text-[13px] text-[#4b5563]">View and manage all advocates on the platform.</p>
@@ -173,21 +166,29 @@ export default function AdvocatesManagement() {
           </section>
         </main>
       </div>
-      {detail && (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4" onClick={() => setDetail(null)}>
-          <div role="dialog" aria-modal="true" aria-label="Advocate details" className="w-full max-w-md space-y-3 rounded-lg bg-white p-6" onClick={e => e.stopPropagation()}>
-            <button aria-label="Close" className="float-right" onClick={() => setDetail(null)}><X size={20} /></button>
-            <h2 className="text-xl font-semibold">{detail.name}</h2>
-            <p>{detail.email}</p><p>{detail.phone}</p><p>{detail.bar}</p><p>{detail.specialization}</p>
+      <Modal
+        isOpen={Boolean(detail)}
+        onClose={() => setDetail(null)}
+        ariaLabel="Advocate details"
+        closeButtonLabel="Close"
+        title={detail?.name}
+        className="w-full max-w-md space-y-3 rounded-lg bg-white p-6"
+      >
+        {detail && (
+          <>
+            <p>{detail.email}</p>
+            <p>{detail.phone}</p>
+            <p>{detail.bar}</p>
+            <p>{detail.specialization}</p>
             {detail.verification === 'Pending' && (
               <div className="flex gap-3">
                 <button className="rounded bg-green-700 px-4 py-2 text-white" onClick={() => { toast.info('Advocate verification API is not available yet.'); setDetail(null); }}>Approve</button>
                 <button className="rounded bg-red-700 px-4 py-2 text-white" onClick={() => { toast.info('Advocate verification API is not available yet.'); setDetail(null); }}>Reject</button>
               </div>
             )}
-          </div>
-        </div>
-      )}
+          </>
+        )}
+      </Modal>
     </div>
   );
 }

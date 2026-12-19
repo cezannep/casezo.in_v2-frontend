@@ -6,7 +6,6 @@ import { AxiosError } from 'axios';
 import { api } from '@/app/lib/axios';
 import type { ApiMessageResponse } from '@/app/types/api.types';
 
-// TODO: Replace this dummy route once the backend session verification endpoint is implemented.
 const SESSION_VERIFY_ROUTE = '/auth/session-verify';
 
 export interface ProtectedRouteProps {
@@ -14,9 +13,6 @@ export interface ProtectedRouteProps {
   redirectTo: string;
 }
 
-/**
- * Verifies the HttpOnly cookie session before rendering protected pages.
- */
 export default function ProtectedRoute({
   children,
   redirectTo,
@@ -36,7 +32,6 @@ export default function ProtectedRoute({
       } catch (error) {
         if (!isMounted) return;
 
-        // Allow 404 while SESSION_VERIFY_ROUTE is a dummy placeholder; redirect on 401/403 or other failures.
         if (error instanceof AxiosError && error.response?.status === 404) {
           setIsVerified(true);
           return;

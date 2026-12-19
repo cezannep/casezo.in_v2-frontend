@@ -7,9 +7,6 @@ export interface VerificationOverviewCardProps {
   rejected: number;
 }
 
-/**
- * Donut chart summary of advocate verification statuses.
- */
 export default function VerificationOverviewCard({
   total,
   verified,

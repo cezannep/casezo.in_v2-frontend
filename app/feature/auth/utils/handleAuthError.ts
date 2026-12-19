@@ -1,9 +1,6 @@
 import { AxiosError } from 'axios';
 import { toast } from 'sonner';
 
-/**
- * Extracts a readable message from an Axios/unknown error and displays a toast.
- */
 export function handleAuthError(error: unknown, fallbackMessage: string): number | undefined {
   if (error instanceof AxiosError) {
     const status = error.response?.status;

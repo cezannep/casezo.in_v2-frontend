@@ -11,9 +11,6 @@ const AVATAR_COLORS = [
   '#1264dc',
 ];
 
-/**
- * Picks a deterministic avatar accent color from a record ID.
- */
 export function pickAvatarColor(id: string): string {
   let hash = 0;
   for (let i = 0; i < id.length; i += 1) {
@@ -22,9 +19,6 @@ export function pickAvatarColor(id: string): string {
   return AVATAR_COLORS[hash % AVATAR_COLORS.length];
 }
 
-/**
- * Formats an ISO timestamp into a readable display date (e.g., "Dec 12, 2026").
- */
 export function formatAdminDate(isoDate?: string): string {
   if (!isoDate) return '—';
   const parsed = new Date(isoDate);

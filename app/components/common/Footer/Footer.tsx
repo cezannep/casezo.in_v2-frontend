@@ -28,9 +28,7 @@ export default function Footer() {
   return (
     <footer className="bg-[#f7f7f7] px-2">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16">
-        {/* Top Section */}
         <div className="flex flex-col lg:flex-row gap-10 ">
-          {/* Logo + Description */}
           <div className="flex flex-col items-center lg:items-baseline ">
             <h2 className="text-5xl font-black tracking-tight">
               casezo
@@ -53,7 +51,6 @@ export default function Footer() {
             </div>
           </div>
           <div className="flex flex-col lg:flex-row items-center lg:items-baseline gap-10 ">
-            {/* Product */}
             <div className="flex flex-col items-center lg:items-baseline">
               <h4 className="font-semibold text-2xl mb-8">Product</h4>
 
@@ -64,7 +61,6 @@ export default function Footer() {
               </ul>
             </div>
 
-            {/* Resources */}
             <div className="flex flex-col items-center lg:items-baseline">
               <h4 className="font-semibold text-2xl mb-8">Resources</h4>
 
@@ -73,7 +69,6 @@ export default function Footer() {
               </ul>
             </div>
 
-            {/* Company */}
             <div className="flex flex-col items-center lg:items-baseline">
               <h4 className="font-semibold text-2xl mb-8">Company</h4>
 
@@ -86,7 +81,6 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Newsletter */}
           <div className="flex flex-col lg:items-baseline items-center">
 
             <div className="relative w-full">
@@ -109,7 +103,6 @@ export default function Footer() {
               No spam. Unsubscribe anytime
             </p>
 
-            {/* Social Icons */}
             <div className="flex justify-center gap-5 mt-6">
               {[
                 <FaFacebookF key="fb" />,
@@ -129,7 +122,6 @@ export default function Footer() {
 
         </div>
 
-        {/* Divider */}
         <div className="border-t border-gray-300 mt-14 pt-8">
           <div className="flex flex-col lg:flex-row items-center justify-between gap-6">
             <Suspense fallback={<p>Date loading</p>}>

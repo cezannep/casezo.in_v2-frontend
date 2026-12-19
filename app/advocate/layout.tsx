@@ -13,7 +13,6 @@ export default function AdvocateLayout({
   children: React.ReactNode;
 }>) {
   return (
-    // <ProtectedRoute redirectTo="/advocate-login">
       <main className="min-h-screen">{children}</main>
     // </ProtectedRoute>
   );

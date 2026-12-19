@@ -6,9 +6,6 @@ export interface RecentActivitiesCardProps {
   activities: readonly (readonly string[])[];
 }
 
-/**
- * Timeline card showing recent advocate case and document activities.
- */
 export default function RecentActivitiesCard({
   activities,
 }: RecentActivitiesCardProps) {

@@ -24,9 +24,6 @@ const colors = {
   purple: 'bg-violet-50 text-violet-700',
 };
 
-/**
- * KPI overview cards for advocate counts and total platform cases.
- */
 export default function AdminStatsGrid({
   total,
   verified,

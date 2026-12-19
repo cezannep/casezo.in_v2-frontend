@@ -12,10 +12,6 @@ export interface UseAdminSideNavbarOptions {
   onClose?: () => void;
 }
 
-/**
- * Encapsulates active-route matching, responsive navigation click behavior,
- * and logout handling for the admin side navbar.
- */
 export function useAdminSideNavbar({
   activePath,
   logoutHref = '/admin-login',

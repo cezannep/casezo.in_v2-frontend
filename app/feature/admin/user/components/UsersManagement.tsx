@@ -1,7 +1,9 @@
 'use client';
 import { useState } from 'react';
-import { Menu, Bell, Users, Search, Download, MoreVertical, ChevronLeft, ChevronRight, ArrowUpDown, X } from 'lucide-react';
+import { Users, Search, Download, MoreVertical, ChevronLeft, ChevronRight, ArrowUpDown } from 'lucide-react';
 import AdminSideNavbar from '../../components/AdminSideNavbar';
+import DashboardHeader from '@/app/components/common/DashboardHeader';
+import Modal from '@/app/components/common/Modal';
 import { useUsers } from '../hooks/useUsers';
 import type { User } from '../types/user.types';
 const control = 'h-10 rounded-[5px] border border-[#e5e7eb] bg-white px-3 text-[13px] text-[#374151] shadow-sm';
@@ -15,26 +17,7 @@ export default function UsersManagement() {
     return <div className="min-h-screen bg-white text-[#101318] font-[Arial,sans-serif] flex">
         <AdminSideNavbar isOpen={sidebar} onClose={() => setSidebar(false)} />
         <div className="min-w-0 flex-1">
-            <header className="flex h-[91px] items-center justify-between border-b border-black px-6">
-                <div className="flex items-center gap-6">
-                    <button
-                        aria-label="Toggle sidebar"
-                        onClick={() => setSidebar(!sidebar)}
-                    >
-                        <Menu size={30} />
-                    </button>
-                    <div>
-                        <h1 className="font-serif text-[30px] font-bold leading-tight text-black">Welcome Back, Client</h1>
-                        <p className="mt-1 text-[13px] text-[#777]">Stay on top of your Cases, deadlines and client matters.</p>
-                    </div>
-                </div>
-                <div className="flex items-center gap-6 pr-4">
-                    <Bell size={27} />
-                    <div className="relative grid h-[38px] w-[38px] place-items-center rounded-full bg-black text-[27px] text-white">C
-                        <span className="absolute bottom-0 right-0 h-[9px] w-[9px] rounded-full border border-white bg-green-600" />
-                    </div>
-                </div>
-            </header>
+            <DashboardHeader onToggleSidebar={() => setSidebar(!sidebar)} />
             <main
                 className="px-[25px] pt-[20px] pb-[26px] 2xl:pr-[68px]"
                 style={{ maxWidth: 1600 }}
@@ -239,30 +222,17 @@ export default function UsersManagement() {
                 </section>
             </main>
         </div>
-        {detail && <div
-            className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4"
-            onClick={() => setDetail(null)}
+        <Modal
+            isOpen={Boolean(detail)}
+            onClose={() => setDetail(null)}
+            title={detail?.name}
+            closeButtonLabel="Close"
         >
-            <div
-                role="dialog"
-                aria-modal="true"
-                className="w-full max-w-md rounded-lg bg-white p-6"
-                onClick={e => e.stopPropagation()}
-            >
-                <button
-                    aria-label="Close"
-                    className="float-right"
-                    onClick={() => setDetail(null)}
-                >
-                    <X />
-                </button>
-                <h2 className="text-xl font-semibold">
-                    {detail.name}
-                </h2>
+            {detail && (
                 <div className="mt-4 space-y-2 text-sm">
                     {[detail.id, detail.email, detail.phone, detail.status, detail.joined].map(v => <p key={v}>{v}</p>)}
                 </div>
-            </div>
-        </div>}
+            )}
+        </Modal>
     </div>;
 }
