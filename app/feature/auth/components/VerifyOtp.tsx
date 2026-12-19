@@ -5,7 +5,8 @@ import Button from "@/app/components/ui/Button";
 import AuthLayout from "@/app/components/common/AuthLayout";
 
 export default function VerifyOtp() {
-  const { form, onSubmit, resendOtp, isResending, email } = useVerifyOtp();
+  const { form, onSubmit, resendOtp, isResending, resendCooldown, email } =
+    useVerifyOtp();
 
   const {
     register,
@@ -90,10 +91,14 @@ export default function VerifyOtp() {
         <button
           type="button"
           onClick={resendOtp}
-          disabled={isResending}
-          className="text-white cursor-pointer hover:underline disabled:opacity-60"
+          disabled={isResending || resendCooldown > 0}
+          className="text-white cursor-pointer hover:underline disabled:cursor-not-allowed disabled:opacity-60 disabled:no-underline"
         >
-          {isResending ? "Resending..." : "click here to resend OTP"}
+          {isResending
+            ? "Resending..."
+            : resendCooldown > 0
+              ? `Resend OTP in ${resendCooldown}s`
+              : "click here to resend OTP"}
         </button>
       </p>
     </AuthLayout>
