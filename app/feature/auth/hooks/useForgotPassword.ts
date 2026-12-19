@@ -15,6 +15,9 @@ import {
 } from '../schemas/auth.forgotPasswordSchema';
 import { handleAuthError } from '../utils/handleAuthError';
 
+const OTP_RESEND_COOLDOWN_SECONDS = 60;
+const OTP_RESEND_AT_KEY = 'casezo_otp_resend_at';
+
 export const useForgotPassword = () => {
   const router = useRouter();
 
@@ -35,6 +38,10 @@ export const useForgotPassword = () => {
         sessionStorage.setItem(
           'casezo_reset_email',
           data.email.trim().toLowerCase(),
+        );
+        sessionStorage.setItem(
+          OTP_RESEND_AT_KEY,
+          String(Date.now() + OTP_RESEND_COOLDOWN_SECONDS * 1000),
         );
         toast.success(result.data.message);
         router.push('/verify-otp');
