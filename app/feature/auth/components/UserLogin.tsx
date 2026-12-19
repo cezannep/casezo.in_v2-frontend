@@ -1,10 +1,19 @@
 "use client";
+import { useEffect } from "react";
 import Link from "next/link";
+import { toast } from "sonner";
 import { useUserLogin } from "@/app/feature/auth/hooks/useUserLogin";
 import Input from "@/app/components/ui/Input";
 import Button from "@/app/components/ui/Button";
 import AuthLayout from "@/app/components/common/AuthLayout";
 import GoogleAuthButton from "@/app/components/common/GoogleAuthButton";
+
+const GOOGLE_ERROR_MESSAGES: Record<string, string> = {
+  account_blocked: "Your account is blocked. Please contact support.",
+  email_unverified: "Your Google email is not verified.",
+  invalid_role: "This email is registered with a different account type.",
+  google_auth_failed: "Google sign-in failed. Please try again.",
+};
 
 export default function UserLogin() {
   const { form, onSubmit } = useUserLogin();
@@ -13,6 +22,21 @@ export default function UserLogin() {
     handleSubmit,
     formState: { errors, isSubmitting },
   } = form;
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const error = params.get("error");
+    if (!error) return;
+
+    toast.error(
+      GOOGLE_ERROR_MESSAGES[error] || "Google sign-in failed. Please try again.",
+    );
+
+    params.delete("error");
+    const query = params.toString();
+    const nextUrl = `${window.location.pathname}${query ? `?${query}` : ""}`;
+    window.history.replaceState(null, "", nextUrl);
+  }, []);
 
   return (
     <AuthLayout
