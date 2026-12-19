@@ -27,7 +27,7 @@ export const useUserLogin = () => {
       const result = await api.post<UserLoginResponse>('/user/login', payload);
       if (result.status === 200) {
         toast.success(result.data.message);
-        router.push('/user/dashboard');
+        router.replace('/user/dashboard');
       }
     } catch (error) {
       handleAuthError(error, 'Something went wrong during login.');

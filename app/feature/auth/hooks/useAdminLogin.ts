@@ -33,7 +33,7 @@ export const useAdminLogin = () => {
       );
       if (result.status === 200) {
         toast.success(result.data.message);
-        router.push('/admin/dashboard');
+        router.replace('/admin/dashboard');
       }
     } catch (error) {
       handleAuthError(error, 'Something went wrong during login.');

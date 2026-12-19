@@ -5,8 +5,15 @@ import Button from "@/app/components/ui/Button";
 import AuthLayout from "@/app/components/common/AuthLayout";
 
 export default function VerifyOtp() {
-  const { form, onSubmit, resendOtp, isResending, resendCooldown, email } =
-    useVerifyOtp();
+  const {
+    form,
+    onSubmit,
+    resendOtp,
+    isResending,
+    resendCooldown,
+    isSignupMode,
+    email,
+  } = useVerifyOtp();
 
   const {
     register,
@@ -18,7 +25,7 @@ export default function VerifyOtp() {
 
   return (
     <AuthLayout
-      title="Enter OTP"
+      title={isSignupMode ? "Verify Email" : "Enter OTP"}
       subtitle={
         <>
           <span className="block text-gray-400 text-sm mb-1">

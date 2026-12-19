@@ -13,7 +13,8 @@ export default function AdminLayout({
   children: React.ReactNode;
 }>) {
   return (
+    <ProtectedRoute redirectTo="/admin-login" allowedRoles={['admin']}>
       <main className="min-h-screen">{children}</main>
-    // </ProtectedRoute>
+    </ProtectedRoute>
   );
 }

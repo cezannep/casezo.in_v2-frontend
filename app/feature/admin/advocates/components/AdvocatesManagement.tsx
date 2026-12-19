@@ -1,11 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { Users, CircleCheck, Clock, UserRoundX, Ban, ArrowRight, Search, RefreshCw, Filter, MoreVertical, ChevronLeft, ChevronRight } from 'lucide-react';
-import { toast } from 'sonner';
+import { Users, CircleCheck, Clock, UserRoundX, Ban, ArrowRight, Search, RefreshCw, Filter, Eye, ChevronLeft, ChevronRight } from 'lucide-react';
 import AdminSideNavbar from '../../components/AdminSideNavbar';
 import DashboardHeader from '@/app/components/common/DashboardHeader';
-import Modal from '@/app/components/common/Modal';
+import AdvocateDetailModal from './AdvocateDetailModal';
 import { useAdvocates } from '../hooks/useAdvocates';
 import type { Advocate } from '../types/advocate.types';
 
@@ -21,7 +20,6 @@ const badge = {
 export default function AdvocatesManagement() {
   const a = useAdvocates();
   const [sidebar, setSidebar] = useState(true);
-  const [menu, setMenu] = useState<string | null>(null);
   const [detail, setDetail] = useState<Advocate | null>(null);
   const [filters, setFilters] = useState(false);
   const verifiedPercent = a.statsCounts.total
@@ -118,29 +116,16 @@ export default function AdvocatesManagement() {
                       <td><span className={`rounded px-2 py-1 text-[11px] ${badge[row.verification]}`}>● &nbsp;{row.verification}</span></td>
                       <td><span className={`rounded px-3 py-1 text-[11px] ${badge[row.status]}`}>{row.status}</span></td>
                       <td>{row.joined}</td>
-                      <td className="relative">
-                        <div className="flex items-center justify-between pr-7">
-                          <button
-                            disabled={a.updatingId === row.id}
-                            onClick={() => row.status === 'Blocked' ? void a.toggleAccountStatus(row) : setDetail(row)}
-                            className={`h-6.75 w-15.75 rounded border text-[11px] disabled:opacity-50 ${row.status === 'Blocked' ? 'border-red-300 text-red-600' : 'border-[#e9e9ec]'}`}
-                          >
-                            {row.status === 'Blocked' ? 'Unblock' : row.verification === 'Pending' ? 'Review' : 'View'}
-                          </button>
-                          <button aria-label={`Actions for ${row.name}`} onClick={() => setMenu(menu === row.id ? null : row.id)}><MoreVertical size={18} /></button>
-                        </div>
-                        {menu === row.id && (
-                          <div className="absolute right-5 top-12 z-20 w-32 rounded border bg-white p-2 shadow-lg">
-                            <button className="block w-full p-2 text-left" onClick={() => { setDetail(row); setMenu(null); }}>View details</button>
-                            <button
-                              disabled={a.updatingId === row.id}
-                              className="block w-full p-2 text-left disabled:opacity-50"
-                              onClick={() => { void a.toggleAccountStatus(row); setMenu(null); }}
-                            >
-                              {row.status === 'Active' ? 'Block' : 'Unblock'}
-                            </button>
-                          </div>
-                        )}
+                      <td>
+                        <button
+                          type="button"
+                          disabled={a.updatingId === row.id}
+                          onClick={() => setDetail(row)}
+                          className="inline-flex h-7.5 cursor-pointer items-center gap-1.5 rounded-md border border-[#e5e7eb] bg-white px-3 text-[11px] font-medium text-[#374151] transition hover:border-neutral-300 hover:bg-neutral-50 disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                          <Eye size={13} />
+                          View
+                        </button>
                       </td>
                     </tr>
                   ))}
@@ -166,29 +151,23 @@ export default function AdvocatesManagement() {
           </section>
         </main>
       </div>
-      <Modal
-        isOpen={Boolean(detail)}
+      <AdvocateDetailModal
+        advocate={detail}
         onClose={() => setDetail(null)}
-        ariaLabel="Advocate details"
-        closeButtonLabel="Close"
-        title={detail?.name}
-        className="w-full max-w-md space-y-3 rounded-lg bg-white p-6"
-      >
-        {detail && (
-          <>
-            <p>{detail.email}</p>
-            <p>{detail.phone}</p>
-            <p>{detail.bar}</p>
-            <p>{detail.specialization}</p>
-            {detail.verification === 'Pending' && (
-              <div className="flex gap-3">
-                <button className="rounded bg-green-700 px-4 py-2 text-white" onClick={() => { toast.info('Advocate verification API is not available yet.'); setDetail(null); }}>Approve</button>
-                <button className="rounded bg-red-700 px-4 py-2 text-white" onClick={() => { toast.info('Advocate verification API is not available yet.'); setDetail(null); }}>Reject</button>
-              </div>
-            )}
-          </>
-        )}
-      </Modal>
+        isUpdating={Boolean(detail && a.updatingId === detail.id)}
+        onApprove={async (advocate) => {
+          const ok = await a.updateVerificationStatus(advocate, 'approve');
+          if (ok) setDetail(null);
+        }}
+        onReject={async (advocate) => {
+          const ok = await a.updateVerificationStatus(advocate, 'reject');
+          if (ok) setDetail(null);
+        }}
+        onToggleStatus={async (advocate) => {
+          await a.toggleAccountStatus(advocate);
+          setDetail(null);
+        }}
+      />
     </div>
   );
 }

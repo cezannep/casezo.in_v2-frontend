@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { api } from '@/app/lib/axios';
 import { handleAuthError } from '@/app/feature/auth/utils/handleAuthError';
 import type {
+  AdminAdvocateStatusResponse,
   AdminAdvocatesListResponse,
   AdminListedAdvocate,
   AdminUserStatusResponse,
@@ -31,8 +32,8 @@ function mapListedAdvocate(advocate: AdminListedAdvocate): Advocate {
       ? advocate.specialization.join(', ')
       : 'General',
     experience: advocate.experience,
-    verification: verificationMap[advocate.verificationStatus] ?? 'Pending',
-    status: advocate.accountStatus === 'BLOCKED' ? 'Blocked' : 'Active',
+    verification: verificationMap[advocate.verificationStatus.toLowerCase()] ?? 'Pending',
+    status: advocate.accountStatus.toLowerCase() === 'blocked' ? 'Blocked' : 'Active',
     joined: formatAdminDate(advocate.createdAt),
     color: pickAvatarColor(advocate.id),
   };
@@ -117,6 +118,38 @@ export function useAdvocates() {
     setSpecialization('All Specializations');
   }
 
+  async function updateVerificationStatus(
+    advocate: Advocate,
+    action: 'approve' | 'reject',
+  ): Promise<boolean> {
+    if (updatingId === advocate.id) return false;
+    setUpdatingId(advocate.id);
+
+    try {
+      const response = await api.patch<AdminAdvocateStatusResponse>(
+        `/admin/advocates/${advocate.id}/${action}`,
+      );
+      const resolvedVerification: Verification =
+        verificationMap[response.data.advocate.verificationStatus] ??
+        (action === 'approve' ? 'Verified' : 'Rejected');
+
+      setData((old) =>
+        old.map((item) =>
+          item.id === advocate.id
+            ? { ...item, verification: resolvedVerification }
+            : item,
+        ),
+      );
+      toast.success(response.data.message);
+      return true;
+    } catch (err) {
+      handleAuthError(err, `Failed to ${action} advocate.`);
+      return false;
+    } finally {
+      setUpdatingId(null);
+    }
+  }
+
   async function toggleAccountStatus(advocate: Advocate) {
     if (updatingId === advocate.id) return;
     const nextStatus: Account =
@@ -129,7 +162,7 @@ export function useAdvocates() {
         `/admin/users/${advocate.userId}/${action}`,
       );
       const resolvedStatus: Account =
-        response.data.user.status === 'BLOCKED' ? 'Blocked' : 'Active';
+        response.data.user.status.toLowerCase() === 'blocked' ? 'Blocked' : 'Active';
 
       setData((old) =>
         old.map((item) =>
@@ -186,6 +219,7 @@ export function useAdvocates() {
     specialization,
     setSpecialization,
     reset,
+    updateVerificationStatus,
     toggleAccountStatus,
     exportCsv,
   };

@@ -1,44 +1,30 @@
 'use client';
 
-import Modal from '@/app/components/common/Modal';
+import AdvocateDetailModal from '../../advocates/components/AdvocateDetailModal';
 import type { Advocate } from '../../advocates/types/advocate.types';
 
 export interface AdvocateReviewModalProps {
   advocate: Advocate | null;
   onClose: () => void;
+  onApprove: (advocate: Advocate) => Promise<void> | void;
+  onReject: (advocate: Advocate) => Promise<void> | void;
+  isUpdating?: boolean;
 }
 
 export default function AdvocateReviewModal({
   advocate,
   onClose,
+  onApprove,
+  onReject,
+  isUpdating = false,
 }: AdvocateReviewModalProps) {
   return (
-    <Modal
-      isOpen={Boolean(advocate)}
+    <AdvocateDetailModal
+      advocate={advocate}
       onClose={onClose}
-      ariaLabel="Advocate verification review"
-      title={advocate?.name}
-      showCloseButton={false}
-    >
-      {advocate && (
-        <>
-          <p className="mt-3">{advocate.email}</p>
-          <p className="mt-3">{advocate.bar}</p>
-          <p className="mt-3">{advocate.experience}+ years</p>
-          <p className="mt-3">{advocate.specialization}</p>
-          <p className="mt-3">{advocate.joined}</p>
-          <p className="mt-3 text-orange-600">
-            {advocate.verification} verification
-          </p>
-          <button
-            type="button"
-            className="mt-5 rounded bg-black px-4 py-2 text-white"
-            onClick={onClose}
-          >
-            Close
-          </button>
-        </>
-      )}
-    </Modal>
+      onApprove={onApprove}
+      onReject={onReject}
+      isUpdating={isUpdating}
+    />
   );
 }

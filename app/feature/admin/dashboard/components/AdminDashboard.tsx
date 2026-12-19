@@ -16,7 +16,13 @@ import VerificationStatsChart from './VerificationStatsChart';
 
 export default function AdminDashboard() {
   const [open, setOpen] = useState(true);
-  const { rows: advocates, isLoading, statsCounts } = useAdvocates();
+  const {
+    rows: advocates,
+    isLoading,
+    statsCounts,
+    updatingId,
+    updateVerificationStatus,
+  } = useAdvocates();
   const [selected, setSelected] = useState<Advocate | null>(null);
 
   return (
@@ -61,6 +67,15 @@ export default function AdminDashboard() {
       <AdvocateReviewModal
         advocate={selected}
         onClose={() => setSelected(null)}
+        isUpdating={Boolean(selected && updatingId === selected.id)}
+        onApprove={async (advocate) => {
+          const ok = await updateVerificationStatus(advocate, 'approve');
+          if (ok) setSelected(null);
+        }}
+        onReject={async (advocate) => {
+          const ok = await updateVerificationStatus(advocate, 'reject');
+          if (ok) setSelected(null);
+        }}
       />
     </div>
   );

@@ -1,9 +1,9 @@
 'use client';
 import { useState } from 'react';
-import { Users, Search, Download, MoreVertical, ChevronLeft, ChevronRight, ArrowUpDown } from 'lucide-react';
+import { Users, Search, Download, Eye, ChevronLeft, ChevronRight, ArrowUpDown } from 'lucide-react';
 import AdminSideNavbar from '../../components/AdminSideNavbar';
 import DashboardHeader from '@/app/components/common/DashboardHeader';
-import Modal from '@/app/components/common/Modal';
+import UserDetailModal from './UserDetailModal';
 import { useUsers } from '../hooks/useUsers';
 import type { User } from '../types/user.types';
 const control = 'h-10 rounded-[5px] border border-[#e5e7eb] bg-white px-3 text-[13px] text-[#374151] shadow-sm';
@@ -13,7 +13,7 @@ const statusStyle = { Active: 'bg-[#e5f7ec] text-[#16834d]', Inactive: 'bg-[#f3f
 export default function UsersManagement() {
     const u = useUsers();
     const [sidebar, setSidebar] = useState(true);
-    const [menu, setMenu] = useState<string | null>(null), [detail, setDetail] = useState<User | null>(null), [filters, setFilters] = useState(false);
+    const [detail, setDetail] = useState<User | null>(null), [filters, setFilters] = useState(false);
     return <div className="min-h-screen bg-white text-[#101318] font-[Arial,sans-serif] flex">
         <AdminSideNavbar isOpen={sidebar} onClose={() => setSidebar(false)} />
         <div className="min-w-0 flex-1">
@@ -82,7 +82,7 @@ export default function UsersManagement() {
                     <div className="overflow-x-auto">
                         <table className="w-full min-w-[1000px] table-fixed text-left text-[12px]">
                             <colgroup>
-                                {[5, 21, 11.5, 14.5, 18.5, 11.5, 12, 6].map((w, i) => <col
+                                {[5, 21, 11.5, 14.5, 16.5, 11.5, 12, 8].map((w, i) => <col
                                     key={i}
                                     style={{ width: `${w}%` }}
                                 />)}
@@ -145,21 +145,16 @@ export default function UsersManagement() {
                                     <td>
                                         {r.joined}
                                     </td>
-                                    <td className="relative">
+                                    <td>
                                         <button
-                                            aria-label={`Actions for ${r.name}`}
-                                            onClick={() => setMenu(menu === r.id ? null : r.id)}
-                                            className="grid h-[31px] w-[30px] place-items-center rounded border border-[#e5e7eb]"
+                                            type="button"
+                                            disabled={u.updatingId === r.id}
+                                            onClick={() => setDetail(r)}
+                                            className="inline-flex h-7.5 cursor-pointer items-center gap-1.5 rounded-md border border-[#e5e7eb] bg-white px-3 text-[11px] font-medium text-[#374151] transition hover:border-neutral-300 hover:bg-neutral-50 disabled:cursor-not-allowed disabled:opacity-50"
                                         >
-                                            <MoreVertical size={16} />
+                                            <Eye size={13} />
+                                            View
                                         </button>
-                                        {menu === r.id && <div className="absolute right-4 top-12 z-20 w-36 rounded border bg-white p-1 shadow-lg">
-                                            {['View details', r.status === 'Blocked' ? 'Unblock' : 'Block'].map(a => <button
-                                                key={a}
-                                                className="block w-full px-3 py-2 text-left"
-                                                onClick={() => { if (a === 'View details') setDetail(r); else u.update(r.id, a === 'Block' ? 'Blocked' : 'Active'); setMenu(null) }}
-                                            >{a}</button>)}
-                                        </div>}
                                     </td>
                                 </tr>)}
                                 <tr>
@@ -222,17 +217,14 @@ export default function UsersManagement() {
                 </section>
             </main>
         </div>
-        <Modal
-            isOpen={Boolean(detail)}
+        <UserDetailModal
+            user={detail}
             onClose={() => setDetail(null)}
-            title={detail?.name}
-            closeButtonLabel="Close"
-        >
-            {detail && (
-                <div className="mt-4 space-y-2 text-sm">
-                    {[detail.id, detail.email, detail.phone, detail.status, detail.joined].map(v => <p key={v}>{v}</p>)}
-                </div>
-            )}
-        </Modal>
+            isUpdating={Boolean(detail && u.updatingId === detail.id)}
+            onToggleStatus={async (user) => {
+                await u.update(user.id, user.status === 'Blocked' ? 'Active' : 'Blocked');
+                setDetail(null);
+            }}
+        />
     </div>;
 }

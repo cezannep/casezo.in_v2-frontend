@@ -9,6 +9,7 @@ import { api } from '@/app/lib/axios';
 import type {
   ApiMessageResponse,
   ForgotPasswordRequest,
+  VerifyEmailResponse,
   VerifyOtpRequest,
   VerifyOtpResponse,
 } from '@/app/types/api.types';
@@ -20,6 +21,9 @@ import { handleAuthError } from '../utils/handleAuthError';
 
 const OTP_RESEND_COOLDOWN_SECONDS = 60;
 const OTP_RESEND_AT_KEY = 'casezo_otp_resend_at';
+const RESET_EMAIL_KEY = 'casezo_reset_email';
+const VERIFY_EMAIL_KEY = 'casezo_verify_email';
+const VERIFY_ROLE_KEY = 'casezo_verify_role';
 
 const emptySubscribe = () => () => {};
 
@@ -33,9 +37,19 @@ const getRemainingSeconds = () => {
 
 export const useVerifyOtp = () => {
   const router = useRouter();
+  const isSignupMode = useSyncExternalStore(
+    emptySubscribe,
+    () => new URLSearchParams(window.location.search).get('mode') === 'signup',
+    () => false,
+  );
   const email = useSyncExternalStore(
     emptySubscribe,
-    () => sessionStorage.getItem('casezo_reset_email'),
+    () => {
+      const mode = new URLSearchParams(window.location.search).get('mode');
+      return sessionStorage.getItem(
+        mode === 'signup' ? VERIFY_EMAIL_KEY : RESET_EMAIL_KEY,
+      );
+    },
     () => null,
   );
   const [isResending, setIsResending] = useState(false);
@@ -65,10 +79,20 @@ export const useVerifyOtp = () => {
   });
 
   const onSubmit = async (data: VerifyOtpFormData) => {
-    const pendingEmail = sessionStorage.getItem('casezo_reset_email');
+    const mode = new URLSearchParams(window.location.search).get('mode');
+    const signupVerification = mode === 'signup';
+    const pendingEmail = sessionStorage.getItem(
+      signupVerification ? VERIFY_EMAIL_KEY : RESET_EMAIL_KEY,
+    );
+
     if (!pendingEmail) {
-      toast.error('Please request a password reset OTP first.');
-      router.push('/forgot-password');
+      if (signupVerification) {
+        toast.error('Please sign up first to verify your email.');
+        router.replace('/user-signup');
+      } else {
+        toast.error('Please request a password reset OTP first.');
+        router.push('/forgot-password');
+      }
       return;
     }
 
@@ -78,6 +102,25 @@ export const useVerifyOtp = () => {
     };
 
     try {
+      if (signupVerification) {
+        const result = await api.post<VerifyEmailResponse>(
+          '/auth/verify-email',
+          payload,
+        );
+        if (result.status === 200) {
+          const role =
+            result.data.role || sessionStorage.getItem(VERIFY_ROLE_KEY);
+          sessionStorage.removeItem(OTP_RESEND_AT_KEY);
+          sessionStorage.removeItem(VERIFY_EMAIL_KEY);
+          sessionStorage.removeItem(VERIFY_ROLE_KEY);
+          toast.success(result.data.message || 'Email verified successfully');
+          router.replace(
+            role === 'advocate' ? '/advocate-login' : '/user-login',
+          );
+        }
+        return;
+      }
+
       const result = await api.post<VerifyOtpResponse>(
         '/auth/verify-otp',
         payload,
@@ -94,10 +137,20 @@ export const useVerifyOtp = () => {
   };
 
   const resendOtp = async () => {
-    const pendingEmail = sessionStorage.getItem('casezo_reset_email');
+    const mode = new URLSearchParams(window.location.search).get('mode');
+    const signupVerification = mode === 'signup';
+    const pendingEmail = sessionStorage.getItem(
+      signupVerification ? VERIFY_EMAIL_KEY : RESET_EMAIL_KEY,
+    );
+
     if (!pendingEmail) {
-      toast.error('Please enter your email first.');
-      router.push('/forgot-password');
+      if (signupVerification) {
+        toast.error('Please sign up first to verify your email.');
+        router.replace('/user-signup');
+      } else {
+        toast.error('Please enter your email first.');
+        router.push('/forgot-password');
+      }
       return;
     }
 
@@ -106,10 +159,10 @@ export const useVerifyOtp = () => {
 
     try {
       const payload: ForgotPasswordRequest = { email: pendingEmail };
-      const result = await api.post<ApiMessageResponse>(
-        '/auth/forgot-password',
-        payload,
-      );
+      const endpoint = signupVerification
+        ? '/auth/resend-verification-otp'
+        : '/auth/forgot-password';
+      const result = await api.post<ApiMessageResponse>(endpoint, payload);
       const nextResendAt = Date.now() + OTP_RESEND_COOLDOWN_SECONDS * 1000;
       sessionStorage.setItem(OTP_RESEND_AT_KEY, String(nextResendAt));
       setResendCooldown(OTP_RESEND_COOLDOWN_SECONDS);
@@ -127,6 +180,7 @@ export const useVerifyOtp = () => {
     resendOtp,
     isResending,
     resendCooldown,
+    isSignupMode,
     email,
   };
 };

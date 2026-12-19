@@ -33,7 +33,7 @@ export const useAdvocateLogin = () => {
       );
       if (result.status === 200) {
         toast.success(result.data.message);
-        router.push('/advocate/dashboard');
+        router.replace('/advocate/dashboard');
       }
     } catch (error) {
       handleAuthError(error, 'Something went wrong during login.');

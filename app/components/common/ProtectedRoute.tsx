@@ -2,20 +2,21 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { AxiosError } from 'axios';
 import { api } from '@/app/lib/axios';
-import type { ApiMessageResponse } from '@/app/types/api.types';
+import type { AuthRole, SessionVerifyResponse } from '@/app/types/api.types';
 
 const SESSION_VERIFY_ROUTE = '/auth/session-verify';
 
 export interface ProtectedRouteProps {
   children: React.ReactNode;
   redirectTo: string;
+  allowedRoles?: AuthRole[];
 }
 
 export default function ProtectedRoute({
   children,
   redirectTo,
+  allowedRoles,
 }: ProtectedRouteProps) {
   const router = useRouter();
   const [isVerified, setIsVerified] = useState(false);
@@ -25,18 +26,20 @@ export default function ProtectedRoute({
 
     const verifySession = async () => {
       try {
-        await api.get<ApiMessageResponse>(SESSION_VERIFY_ROUTE);
-        if (isMounted) {
-          setIsVerified(true);
-        }
-      } catch (error) {
+        const response =
+          await api.get<SessionVerifyResponse>(SESSION_VERIFY_ROUTE);
+
         if (!isMounted) return;
 
-        if (error instanceof AxiosError && error.response?.status === 404) {
-          setIsVerified(true);
+        const userRole = response.data.user?.role;
+        if (allowedRoles?.length && (!userRole || !allowedRoles.includes(userRole))) {
+          router.replace(redirectTo);
           return;
         }
 
+        setIsVerified(true);
+      } catch {
+        if (!isMounted) return;
         router.replace(redirectTo);
       }
     };
@@ -46,7 +49,7 @@ export default function ProtectedRoute({
     return () => {
       isMounted = false;
     };
-  }, [redirectTo, router]);
+  }, [allowedRoles, redirectTo, router]);
 
   if (!isVerified) {
     return (

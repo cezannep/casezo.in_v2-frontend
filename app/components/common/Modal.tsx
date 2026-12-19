@@ -30,7 +30,7 @@ export default function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4"
+      className="fixed inset-0 z-50 grid place-items-center bg-black/45 p-4 backdrop-blur-[2px]"
       onClick={onClose}
     >
       <div
@@ -44,10 +44,10 @@ export default function Modal({
           <button
             type="button"
             aria-label={closeButtonLabel}
-            className="float-right cursor-pointer"
+            className="float-right cursor-pointer rounded-md p-1 text-neutral-500 transition hover:bg-neutral-100 hover:text-neutral-900"
             onClick={onClose}
           >
-            <X />
+            <X size={18} />
           </button>
         )}
         {title && <h2 className={titleClassName}>{title}</h2>}

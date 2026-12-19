@@ -13,10 +13,10 @@ import { formatAdminDate, pickAvatarColor } from '../../utils/formatters';
 import type { User, Status } from '../types/user.types';
 
 const backendStatusMap: Record<string, Status> = {
-  ACTIVE: 'Active',
-  BLOCKED: 'Blocked',
-  SUSPENDED: 'Inactive',
-  DELETED: 'Inactive',
+  active: 'Active',
+  blocked: 'Blocked',
+  suspended: 'Inactive',
+  deleted: 'Inactive',
 };
 
 function mapListedUser(user: AdminListedUser): User {
@@ -26,7 +26,7 @@ function mapListedUser(user: AdminListedUser): User {
     role: 'Client',
     phone: user.phone || '—',
     email: user.email,
-    status: backendStatusMap[user.status] ?? 'Active',
+    status: backendStatusMap[user.status.toLowerCase()] ?? 'Active',
     joined: formatAdminDate(user.createdAt),
     color: pickAvatarColor(user.id),
   };
@@ -121,7 +121,7 @@ export function useUsers() {
         `/admin/users/${id}/${action}`,
       );
       const resolvedStatus =
-        backendStatusMap[response.data.user.status] ?? nextStatus;
+        backendStatusMap[response.data.user.status.toLowerCase()] ?? nextStatus;
 
       setData((d) =>
         d.map((u) => (u.id === id ? { ...u, status: resolvedStatus } : u)),

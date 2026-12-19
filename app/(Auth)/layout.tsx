@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import GuestRoute from "../components/common/GuestRoute";
 import "./../globals.css";
 
 const geistSans = Geist({
@@ -23,8 +24,8 @@ export default function AuthLayout({
   children: React.ReactNode;
 }>) {
   return (
-        <main className="min-h-screen">
-            {children}
-        </main>
-    );
+    <GuestRoute>
+      <main className="min-h-screen">{children}</main>
+    </GuestRoute>
+  );
 }

@@ -97,6 +97,19 @@ export interface VerifyOtpResponse {
   resetToken: string;
 }
 
+export interface VerifyEmailResponse {
+  message: string;
+  role: AuthRole;
+}
+
+export interface SessionVerifyResponse {
+  message: string;
+  user: {
+    email: string;
+    role: AuthRole;
+  };
+}
+
 export interface ResetPasswordRequest {
   email: string;
   resetToken: string;
@@ -148,4 +161,14 @@ export interface AdminListedAdvocate {
 export interface AdminAdvocatesListResponse {
   message: string;
   advocates: AdminListedAdvocate[];
+}
+
+export interface AdminAdvocateStatusResponse {
+  message: string;
+  advocate: {
+    id: string;
+    userId: string;
+    enrollmentNumber: string;
+    verificationStatus: string;
+  };
 }
