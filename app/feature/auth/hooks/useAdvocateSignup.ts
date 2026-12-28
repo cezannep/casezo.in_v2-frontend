@@ -35,7 +35,7 @@ export const useAdvocateSignup = () => {
       if (result.status === 201) {
         sessionStorage.setItem(
           'casezo_verify_email',
-          data.email.trim().toLowerCase(),
+          data?.email?.trim().toLowerCase(),
         );
         sessionStorage.setItem('casezo_verify_role', 'advocate');
         sessionStorage.setItem(
@@ -54,3 +54,6 @@ export const useAdvocateSignup = () => {
 
   return { form, onSubmit };
 };
+
+
+// defensive coding -- optional changing

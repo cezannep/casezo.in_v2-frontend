@@ -109,7 +109,7 @@ export const useVerifyOtp = () => {
         );
         if (result.status === 200) {
           const role =
-            result.data.role || sessionStorage.getItem(VERIFY_ROLE_KEY);
+          result.data.role || sessionStorage.getItem(VERIFY_ROLE_KEY);
           sessionStorage.removeItem(OTP_RESEND_AT_KEY);
           sessionStorage.removeItem(VERIFY_EMAIL_KEY);
           sessionStorage.removeItem(VERIFY_ROLE_KEY);

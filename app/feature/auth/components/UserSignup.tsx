@@ -30,6 +30,9 @@ export default function UserSignup() {
         className="mt-5 lg:mt-10 space-y-4"
         noValidate
       >
+
+        {/* // array of input  */}
+        
         <Input
           type="text"
           placeholder="Full Name"

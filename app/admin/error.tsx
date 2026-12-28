@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect } from 'react';
 import { AlertCircle, RefreshCw, ArrowLeft } from 'lucide-react';
+import EvidenceMatch from '@/app/components/common/EvidenceMatch';
 
 interface ErrorPageProps {
     error: Error & { digest?: string };
@@ -16,16 +17,27 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
 
     return (
         <main className="flex min-h-dvh flex-col bg-white md:flex-row">
-            <section className="flex min-h-[180px] items-center justify-center px-6 md:w-[56.25%]">
+            <section className="flex flex-col items-center justify-center gap-8 px-6 py-12 md:w-[56.25%] md:px-10 md:py-10">
+                <div className="text-center">
+                    <h2 className="font-serif text-4xl font-bold tracking-tight text-black sm:text-5xl">
+                        Can you crack the <span className="text-[#987B40]">case?</span>
+                    </h2>
+                    <p className="mt-3 text-sm text-neutral-500 sm:text-base">
+                        Match all four pairs of evidence in as few moves as possible.
+                    </p>
+                </div>
+
+                <EvidenceMatch />
+            </section>
+
+            <section className="flex flex-1 flex-col items-center justify-center bg-black px-6 py-14 text-white md:w-[43.75%]">
                 <Link
                     href="/"
-                    className="font-sans text-[56px] font-bold leading-none tracking-[-0.055em] text-black lg:text-[100px] xl:text-[116px]"
+                    className="mb-8 font-sans text-4xl font-bold leading-none tracking-[-0.06em] text-white md:text-5xl"
                 >
                     casezo<span className="text-[#987B40]">.in</span>
                 </Link>
-            </section>
 
-            <section className="flex flex-1 flex-col items-center bg-black px-6 py-16 text-white md:w-[43.75%] md:pt-[9.5vh]">
                 <p className="text-center font-serif text-2xl font-semibold leading-snug lg:text-[32px]">
                     Every Challenge Has a Solution.
                     <br />
